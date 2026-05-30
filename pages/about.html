@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <script>
+    // Anti-flash: apply theme sebelum browser render apapun
+    (function() {
+      try {
+        var t = localStorage.getItem('csa_theme');
+        var theme = t ? JSON.parse(t) : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tentang CodeStack Academy — Misi, tim, dan teknologi di balik platform belajar web development gratis." />
+  <title>Tentang Kami — CodeStack Academy</title>
+  <link rel="icon" type="image/x-icon" href="../pages,assets/img/logo.png"/>
+  <link rel="stylesheet" href="../css/style.css" /> 
+  <link rel="stylesheet" href="../css/about.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="brand-icon">⟨/⟩</div>
+        <span class="brand-text">CodeStack<span class="brand-dot"> . </span>Academy</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li><a href="modules.html">📚 Modul</a></li>
+        <li><a href="quiz.html">⚡ Quiz</a></li>
+        <li><a href="about.html" class="active">💡 Tentang</a></li>
+        <li class="nav-profile-link"><a href="profile.html">👤 Profil</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a href="profile.html" class="btn btn-ghost nav-profile-btn" title="Profil & Pencapaian">👤</a>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ── Page Hero ──────────────────────────── -->
+  <section class="page-hero">
+    <div class="page-hero-bg">
+      <div class="page-hero-glow"></div>
+    </div>
+    <div class="container">
+      <div class="page-eyebrow">💡 Tentang Kami</div>
+      <h1 class="page-title">
+        Membangun Masa Depan<br>
+        <span style="color: var(--accent-purple)">Developer Indonesia</span>
+      </h1>
+      <p class="page-desc">
+        CodeStack Academy lahir dari keyakinan bahwa belajar web development
+        harusnya bisa diakses oleh siapa saja — gratis, terstruktur, dan menyenangkan.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Mission Section ────────────────────── -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+      <div class="mission-grid">
+
+        <div class="mission-content reveal">
+          <h2>Misi Kami</h2>
+          <p>
+            Kami percaya bahwa setiap orang berhak mendapatkan akses ke pendidikan
+            teknologi berkualitas. CodeStack Academy hadir sebagai jembatan bagi
+            para pemula yang ingin terjun ke dunia web development.
+          </p>
+          <p>
+            Dengan pendekatan belajar yang gamified dan interaktif, kami ingin
+            membuktikan bahwa coding itu bukan sesuatu yang menakutkan — melainkan
+            sebuah petualangan yang seru dan penuh peluang.
+          </p>
+
+          <div class="mission-values">
+            <div class="value-item">
+              <span class="value-icon">🎯</span>
+              <div>
+                <div class="value-title">Terstruktur & Bertahap</div>
+                <p class="value-desc">Kurikulum dirancang dari dasar hingga mahir dengan urutan yang logis dan mudah diikuti.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-icon">⚡</span>
+              <div>
+                <div class="value-title">Belajar dengan Praktik</div>
+                <p class="value-desc">Setiap konsep diperkuat dengan quiz interaktif untuk memastikan pemahaman yang solid.</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <span class="value-icon">🆓</span>
+              <div>
+                <div class="value-title">Sepenuhnya Gratis</div>
+                <p class="value-desc">Tidak ada biaya tersembunyi. Semua materi dan quiz bisa diakses tanpa mendaftar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-visual reveal reveal-delay-2">
+          <div class="mission-card-main">
+            <div class="mission-quote">
+              Setiap developer hebat pernah menjadi pemula. Yang membedakan adalah
+              mereka tidak berhenti belajar.
+            </div>
+            <div class="mission-author">
+              <div class="author-avatar">👨‍💻</div>
+              <div>
+                <div class="author-name">Tim CodeStack</div>
+                <div class="author-role">Web Development Enthusiast</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badges" style="top: -26px; right: -16px;">
+            <div class="badge badge-green">✓ 100% Gratis</div>
+            <div class="badge badge-cyan">⚡ Interaktif</div>
+            <div class="badge badge-purple">🎯 Terstruktur</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats ──────────────────────────────── -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card reveal">
+          <div class="stat-number">
+            <span data-count="10" data-suffix="+">10+</span>
+          </div>
+          <div class="stat-label">Modul Tersedia</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-1">
+          <div class="stat-number">
+            <span data-count="150" data-suffix="+">150+</span>
+          </div>
+          <div class="stat-label">Soal Quiz</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-2">
+          <div class="stat-number">
+            <span data-count="0" data-suffix="Rp">Rp 0</span>
+          </div>
+          <div class="stat-label">Biaya Akses</div>
+        </div>
+        <div class="stat-card reveal reveal-delay-3">
+          <div class="stat-number">
+            <span data-count="100" data-suffix="%">100%</span>
+          </div>
+          <div class="stat-label">Pure Vanilla JS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tech Stack ─────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Teknologi</div>
+        <h2 class="section-title">Dibangun dengan</h2>
+        <p class="section-desc">
+          Sesuai tema pembelajaran — platform ini sendiri dibangun hanya dengan
+          teknologi dasar web tanpa framework apapun.
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="card tech-card reveal">
+          <div class="tech-icon-wrap html">
+            <span class="tech-icon-label">HTML5</span>
+          </div>
+          <div>
+            <div class="tech-name">HTML5</div>
+            <p class="tech-desc">Struktur semantik halaman menggunakan elemen HTML5 modern dengan aksesibilitas yang diperhatikan.</p>
+          </div>
+        </div>
+
+        <div class="card tech-card reveal reveal-delay-1">
+          <div class="tech-icon-wrap css">
+            <span class="tech-icon-label">CSS3</span>
+          </div>
+          <div>
+            <div class="tech-name">CSS3 Pure</div>
+            <p class="tech-desc">Styling lengkap menggunakan CSS variables, Flexbox, Grid, dan animasi — tanpa framework apapun.</p>
+          </div>
+        </div>
+
+        <div class="card tech-card reveal reveal-delay-2">
+          <div class="tech-icon-wrap js">
+            <span class="tech-icon-label">JS ES6</span>
+          </div>
+          <div>
+            <div class="tech-name">Vanilla JavaScript</div>
+            <p class="tech-desc">Seluruh logika interaktif ditulis dengan Vanilla JS ES6+ murni tanpa jQuery atau library tambahan.</p>
+          </div>
+        </div>
+
+        <div class="card tech-card reveal reveal-delay-1">
+          <div class="tech-icon-wrap font">
+            <span class="tech-icon-label" style="font-size:0.6rem">FONTS</span>
+          </div>
+          <div>
+            <div class="tech-name">Google Fonts</div>
+            <p class="tech-desc">Font Syne (display), DM Mono (kode), dan DM Sans (body) dari Google Fonts CDN.</p>
+          </div>
+        </div>
+
+        <div class="card tech-card reveal reveal-delay-2">
+          <div class="tech-icon-wrap store">
+            <span class="tech-icon-label" style="font-size:0.55rem">LOCAL<br>STORE</span>
+          </div>
+          <div>
+            <div class="tech-name">localStorage API</div>
+            <p class="tech-desc">Progress belajar dan skor quiz disimpan secara lokal di browser menggunakan Web Storage API.</p>
+          </div>
+        </div>
+
+        <div class="card tech-card reveal reveal-delay-3">
+          <div class="tech-icon-wrap icon">
+            <span class="tech-icon-label" style="font-size:0.65rem">EMOJI</span>
+          </div>
+          <div>
+            <div class="tech-name">Unicode Emoji</div>
+            <p class="tech-desc">Ikon dan ilustrasi menggunakan Unicode emoji standar — ringan dan tidak memerlukan library ikon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Credits ────────────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Tim & Kredit</div>
+        <h2 class="section-title">Di Balik Layar</h2>
+      </div>
+
+      <div class="credits-grid">
+        <div class="card credit-card reveal">
+          <div class="credit-avatar" style="background: linear-gradient(135deg, #00d4ff, #a855f7)">👨‍💻</div>
+          <div>
+            <div class="credit-name">Maulana - Developer Utama</div>
+            <div class="credit-role">HTML · CSS · JavaScript</div>
+            <div class="credit-links">
+              <span class="badge badge-cyan">Frontend Dev</span>
+              <span class="badge badge-purple">UI/UX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card credit-card reveal reveal-delay-1">
+          <div class="credit-avatar" style="background: linear-gradient(135deg, #00ff88, #ffd60a)">📚</div>
+          <div>
+            <div class="credit-name">W3Schools - Konten & Kurikulum</div>
+            <div class="credit-role">Materi · Quiz · Soal</div>
+            <div class="credit-links">
+              <span class="badge badge-green">Content</span>
+              <span class="badge badge-yellow">Curriculum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Resources ──────────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Referensi</div>
+        <h2 class="section-title">Sumber Belajar Lanjutan</h2>
+        <p class="section-desc">Setelah menguasai dasar, lanjutkan belajar dari sumber-sumber terpercaya ini.</p>
+      </div>
+
+      <div class="resources-grid">
+        <a href="https://developer.mozilla.org" target="_blank" rel="noopener" class="card resource-card reveal">
+          <span class="resource-icon">📖</span>
+          <div>
+            <div class="resource-name">MDN Web Docs</div>
+            <p class="resource-desc">Dokumentasi resmi HTML, CSS, dan JavaScript paling lengkap.</p>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+
+        <a href="https://www.w3schools.com" target="_blank" rel="noopener" class="card resource-card reveal reveal-delay-1">
+          <span class="resource-icon">🏫</span>
+          <div>
+            <div class="resource-name">W3Schools</div>
+            <p class="resource-desc">Tutorial interaktif dengan contoh langsung yang bisa dicoba.</p>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+
+        <a href="https://css-tricks.com" target="_blank" rel="noopener" class="card resource-card reveal reveal-delay-2">
+          <span class="resource-icon">🎨</span>
+          <div>
+            <div class="resource-name">CSS-Tricks</div>
+            <p class="resource-desc">Artikel dan panduan mendalam tentang CSS modern dan teknik layout.</p>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+
+        <a href="https://javascript.info" target="_blank" rel="noopener" class="card resource-card reveal">
+          <span class="resource-icon">⚡</span>
+          <div>
+            <div class="resource-name">JavaScript.info</div>
+            <p class="resource-desc">Panduan JavaScript modern paling komprehensif dan mudah dipahami.</p>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+
+        <a href="https://freecodecamp.org" target="_blank" rel="noopener" class="card resource-card reveal reveal-delay-1">
+          <span class="resource-icon">🔥</span>
+          <div>
+            <div class="resource-name">freeCodeCamp</div>
+            <p class="resource-desc">Platform belajar coding gratis dengan sertifikasi yang diakui industri.</p>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+
+        <a href="https://web.dev" target="_blank" rel="noopener" class="card resource-card reveal reveal-delay-2">
+          <span class="resource-icon">🌐</span>
+          <div>
+            <div class="resource-name">web.dev</div>
+            <p class="resource-desc">Panduan best practices web development dari tim Google Chrome.</p>
+          </div>
+          <span class="resource-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ────────────────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-banner reveal" style="background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(0,212,255,0.08))">
+        <h2 class="cta-title">Siap Belajar Sekarang?</h2>
+        <p class="cta-desc">Mulai perjalanan coding kamu dengan quiz interaktif kami.</p>
+        <div class="cta-actions">
+          <a href="quiz.html" class="btn btn-primary btn-lg">⚡ Mulai Quiz</a>
+          <a href="../index.html" class="btn btn-outline btn-lg">← Kembali ke Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">© 2026 CodeStack Academy · Built with HTML, CSS & Vanilla JS</span>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">Tentang</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

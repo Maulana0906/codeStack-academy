@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <script>
+    // Anti-flash: apply theme sebelum browser render apapun
+    (function() {
+      try {
+        var t = localStorage.getItem('csa_theme');
+        var theme = t ? JSON.parse(t) : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modul Belajar CodeStack Academy — Kuasai HTML, CSS, JavaScript, PHP, MySQL, Git, dan lebih banyak lagi." />
+  <title>Modul Belajar — CodeStack Academy</title>
+    <link rel="icon" type="image/x-icon" href="../pages,assets/img/logo.png"/>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────── -->
+   <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="brand-icon">⟨/⟩</div>
+        <span class="brand-text">CodeStack<span class="brand-dot"> . </span>Academy</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li><a href="modules.html" class="active">📚 Modul</a></li>
+        <li><a href="quiz.html">⚡ Quiz</a></li>
+        <li><a href="about.html">💡 Tentang</a></li>
+        <li class="nav-profile-link"><a href="profile.html">👤 Profil</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a href="profile.html" class="btn btn-ghost nav-profile-btn" title="Profil & Pencapaian">👤</a>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ── Hero ───────────────────────────────── -->
+  <section class="modules-hero">
+    <div class="modules-hero-bg">
+      <div class="modules-hero-grid"></div>
+      <div class="modules-hero-glow"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="glow-dot"></span>
+          12 Modul · Web Development Track
+        </div>
+        <h1 class="hero-title">
+          Semua yang Kamu<br>
+          Butuhkan untuk Jadi<br>
+          <span style="color: var(--accent-cyan)">Web Developer</span>
+        </h1>
+        <p class="hero-desc">
+          Dari HTML dasar hingga keamanan web — kurikulum lengkap dengan materi,
+          contoh kode, roadmap belajar, dan referensi terpercaya.
+        </p>
+
+        <div class="hero-stats-row">
+          <div class="hero-stat">
+            <span class="hero-stat-icon">📚</span>
+            <div>
+              <div class="hero-stat-val">12 Modul</div>
+              <div class="hero-stat-lbl">Tersedia</div>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-icon">✅</span>
+            <div>
+              <div class="hero-stat-val" id="stat-viewed">0/12</div>
+              <div class="hero-stat-lbl">Sudah Dibaca</div>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-icon">🆓</span>
+            <div>
+              <div class="hero-stat-val">100% Gratis</div>
+              <div class="hero-stat-lbl">Selamanya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Cari modul..."
+            aria-label="Cari modul belajar"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Filter Bar ─────────────────────────── -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-inner" role="tablist" aria-label="Filter modul">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          Semua <span class="filter-count">12</span>
+        </button>
+
+        <div class="filter-divider" aria-hidden="true"></div>
+
+        <button class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">
+          🖥️ Frontend <span class="filter-count">6</span>
+        </button>
+        <button class="filter-btn" data-filter="backend" role="tab" aria-selected="false">
+          ⚙️ Backend <span class="filter-count">3</span>
+        </button>
+        <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">
+          🔧 Tools <span class="filter-count">2</span>
+        </button>
+        <button class="filter-btn" data-filter="devops" role="tab" aria-selected="false">
+          🚀 DevOps <span class="filter-count">1</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modules Grid ───────────────────────── -->
+  <section class="modules-section">
+    <div class="container">
+
+      <p class="modules-count">
+        Menampilkan <span id="modules-count-num">12</span> modul
+      </p>
+
+      <div class="modules-main-grid" id="modules-grid" role="list">
+        <!-- Cards injected by JS -->
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results" id="no-results" role="status" aria-live="polite">
+        <div class="no-results-icon">🔍</div>
+        <h3>Modul tidak ditemukan</h3>
+        <p>Coba kata kunci lain atau pilih kategori yang berbeda.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Modal ──────────────────────────────── -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-icon" id="modal-icon">
+            <span id="modal-icon-text">JS</span>
+          </div>
+          <div>
+            <h2 class="modal-title" id="modal-title">Judul Modul</h2>
+            <p class="modal-subtitle" id="modal-subtitle">kategori · level · durasi</p>
+          </div>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Tutup modal">✕</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-tab="materi" role="tab">📖 Materi</button>
+        <button class="modal-tab" data-tab="roadmap" role="tab">🗺️ Roadmap</button>
+        <button class="modal-tab" data-tab="resources" role="tab">🔗 Referensi</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="tab-content active" id="tab-materi" role="tabpanel">
+          <!-- Injected by JS -->
+        </div>
+        <div class="tab-content" id="tab-roadmap" role="tabpanel">
+          <!-- Injected by JS -->
+        </div>
+        <div class="tab-content" id="tab-resources" role="tabpanel">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <span class="modal-footer-meta" id="modal-lessons">8 topik · 2-3 jam</span>
+        <div class="modal-footer-actions">
+          <button class="btn btn-ghost" onclick="ModalSystem.close()">✕ Tutup</button>
+          <a href="quiz.html" class="btn btn-primary">⚡ Kerjakan Quiz →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">© 2026 CodeStack Academy · Built with HTML, CSS & Vanilla JS</span>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="modules.html">Modul</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">Tentang</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/modules.js"></script>
+</body>
+</html>
+
+

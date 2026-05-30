@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <script>
+    // Anti-flash: apply theme sebelum browser render apapun
+    (function() {
+      try {
+        var t = localStorage.getItem('csa_theme');
+        var theme = t ? JSON.parse(t) : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch(e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CodeStack Academy — Platform belajar web development interaktif. Kuasai HTML, CSS, dan JavaScript dari nol." />
+  <title>CodeStack Academy — Belajar Web Development</title>
+  <link rel="icon" type="image/x-icon" href="../pages,assets/img/logo.png"/>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────── -->
+ <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <div class="brand-icon">⟨/⟩</div>
+        <span class="brand-text">CodeStack<span class="brand-dot"> . </span>Academy</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="index.html" class="active">🏠 Home</a></li>
+        <li><a href="pages/modules.html">📚 Modul</a></li>
+        <li><a href="pages/quiz.html">⚡ Quiz</a></li>
+        <li><a href="pages/about.html">💡 Tentang</a></li>
+        <li class="nav-profile-link"><a href="pages/profile.html">👤 Profil</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a href="pages/profile.html" class="btn btn-ghost nav-profile-btn" title="Profil & Pencapaian">👤</a>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-glow-2"></div>
+    </div>
+
+    <div class="container">
+      <!-- Content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="glow-dot"></span>
+          Platform Belajar Gratis · Interaktif · Terstruktur
+        </div>
+
+        <h1 class="hero-title" id="hero-heading">
+          Kuasai<br>
+          <span class="typing-wrapper">
+            <span id="typing-text">HTML</span><span class="cursor"></span>
+          </span><br>
+          <span class="highlight">dari Nol</span>
+        </h1>
+
+        <p class="hero-desc">
+          CodeStack Academy hadir untuk membantu kamu memahami fundamental web development
+          melalui modul terstruktur, quiz interaktif, dan pengalaman belajar yang menyenangkan.
+        </p>
+
+        <div class="hero-actions">
+          <a href="pages/quiz.html" class="btn btn-primary btn-lg">
+            ⚡ Mulai Quiz Sekarang
+          </a>
+          <a href="#modules" class="btn btn-outline btn-lg">
+            Lihat Modul
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">
+              <span data-count="10" data-suffix="+">10+</span>
+            </div>
+            <div class="stat-label">Modul</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">
+              <span data-count="150" data-suffix="+">150+</span>
+            </div>
+            <div class="stat-label">Soal Quiz</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">
+              <span data-count="100" data-suffix="%">100%</span>
+            </div>
+            <div class="stat-label">Gratis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Panel Visual -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="code-panel">
+          <div class="panel-bar">
+            <div class="panel-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="panel-title">script.js — CodeStack Academy</span>
+          </div>
+          <div class="panel-body">
+            <div class="code-line"><span class="ln">1</span><span class="c-comment">// Selamat datang di CodeStack Academy!</span></div>
+            <div class="code-line"><span class="ln">2</span><span></span></div>
+            <div class="code-line"><span class="ln">3</span><span><span class="c-keyword">const</span> <span class="c-var">developer</span> <span class="c-punct">=</span> <span class="c-punct">{</span></span></div>
+            <div class="code-line"><span class="ln">4</span><span>&nbsp;&nbsp;<span class="c-prop">name</span><span class="c-punct">:</span> <span class="c-string">"Kamu"</span><span class="c-punct">,</span></span></div>
+            <div class="code-line"><span class="ln">5</span><span>&nbsp;&nbsp;<span class="c-prop">skills</span><span class="c-punct">:</span> <span class="c-punct">[</span><span class="c-string">"HTML"</span><span class="c-punct">,</span> <span class="c-string">"CSS"</span><span class="c-punct">,</span> <span class="c-string">"JS"</span><span class="c-punct">]</span><span class="c-punct">,</span></span></div>
+            <div class="code-line"><span class="ln">6</span><span>&nbsp;&nbsp;<span class="c-prop">level</span><span class="c-punct">:</span> <span class="c-string">"Pemula → Pro"</span><span class="c-punct">,</span></span></div>
+            <div class="code-line"><span class="ln">7</span><span>&nbsp;&nbsp;<span class="c-prop">learning</span><span class="c-punct">:</span> <span class="c-keyword">true</span></span></div>
+            <div class="code-line"><span class="ln">8</span><span><span class="c-punct">};</span></span></div>
+            <div class="code-line"><span class="ln">9</span><span></span></div>
+            <div class="code-line"><span class="ln">10</span><span><span class="c-keyword">function</span> <span class="c-fn">startLearning</span><span class="c-punct">() {</span></span></div>
+            <div class="code-line"><span class="ln">11</span><span>&nbsp;&nbsp;<span class="c-fn">console</span><span class="c-punct">.</span><span class="c-fn">log</span><span class="c-punct">(</span><span class="c-string">"Let's build the web! 🚀"</span><span class="c-punct">);</span></span></div>
+            <div class="code-line"><span class="ln">12</span><span>&nbsp;&nbsp;<span class="c-keyword">return</span> <span class="c-var">developer</span><span class="c-punct">.</span><span class="c-prop">skills</span><span class="c-punct">.</span><span class="c-fn">map</span><span class="c-punct">(</span><span class="c-var">s</span> <span class="c-punct">=></span></span></div>
+            <div class="code-line"><span class="ln">13</span><span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c-fn">master</span><span class="c-punct">(</span><span class="c-var">s</span><span class="c-punct">)</span></span></div>
+            <div class="code-line"><span class="ln">14</span><span>&nbsp;&nbsp;<span class="c-punct">);</span></span></div>
+            <div class="code-line"><span class="ln">15</span><span><span class="c-punct">}</span></span></div>
+            <div class="code-line"><span class="ln">16</span><span></span></div>
+            <div class="code-line"><span class="ln">17</span><span><span class="c-fn">startLearning</span><span class="c-punct">();</span> <span class="c-comment">// Start here!</span></span></div>
+          </div>
+        </div>
+
+        <!-- Floating tags -->
+        <div class="panel-tag panel-tag-1">
+          <span class="glow-dot"></span>
+          <span class="mono">Progress: 0% → 100%</span>
+        </div>
+        <div class="panel-tag panel-tag-2">
+          <span style="color:var(--accent-green)">✓</span>
+          <span class="mono">Ready to learn!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features Strip ─────────────────────── -->
+  <div class="features-strip" aria-hidden="true">
+    <div class="strip-track">
+      <!-- Duplicated for infinite scroll effect -->
+      <div class="strip-item"><span class="dot"></span>HTML Fundamentals</div>
+      <div class="strip-item"><span class="dot"></span>CSS Styling & Layout</div>
+      <div class="strip-item"><span class="dot"></span>JavaScript ES6+</div>
+      <div class="strip-item"><span class="dot"></span>Flexbox & Grid</div>
+      <div class="strip-item"><span class="dot"></span>DOM Manipulation</div>
+      <div class="strip-item"><span class="dot"></span>Responsive Design</div>
+      <div class="strip-item"><span class="dot"></span>Quiz Interaktif</div>
+      <div class="strip-item"><span class="dot"></span>Progress Tracking</div>
+      <div class="strip-item"><span class="dot"></span>HTML Fundamentals</div>
+      <div class="strip-item"><span class="dot"></span>CSS Styling & Layout</div>
+      <div class="strip-item"><span class="dot"></span>JavaScript ES6+</div>
+      <div class="strip-item"><span class="dot"></span>Flexbox & Grid</div>
+      <div class="strip-item"><span class="dot"></span>DOM Manipulation</div>
+      <div class="strip-item"><span class="dot"></span>Responsive Design</div>
+      <div class="strip-item"><span class="dot"></span>Quiz Interaktif</div>
+      <div class="strip-item"><span class="dot"></span>Progress Tracking</div>
+    </div>
+  </div>
+
+  <!-- ── Modules Section ────────────────────── -->
+  <section id="modules" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Kurikulum</div>
+        <h2 class="section-title">Apa yang Akan Kamu Pelajari</h2>
+        <p class="section-desc">
+          12 modul lengkap dari dasar hingga lanjutan — semua yang dibutuhkan
+          untuk menjadi web developer yang kompeten.
+        </p>
+      </div>
+
+      <!-- Track List: 4 kolom icon-based -->
+      <div class="learn-tracks reveal">
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(255,107,53,0.1);color:#ff6b35">HTML</div>
+          <div class="lti-info">
+            <div class="lti-name">HTML Fundamentals</div>
+            <div class="lti-desc">Struktur, semantik, form & aksesibilitas</div>
+          </div>
+          <span class="badge badge-cyan" style="font-size:0.68rem;flex-shrink:0">Pemula</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(0,212,255,0.1);color:#0077cc">CSS</div>
+          <div class="lti-info">
+            <div class="lti-name">CSS Styling & Layout</div>
+            <div class="lti-desc">Flexbox, Grid, animasi & responsif</div>
+          </div>
+          <span class="badge badge-cyan" style="font-size:0.68rem;flex-shrink:0">Pemula</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(255,214,10,0.1);color:#d4900a">JS</div>
+          <div class="lti-info">
+            <div class="lti-name">JavaScript Essentials</div>
+            <div class="lti-desc">DOM, ES6+, async/await & event handling</div>
+          </div>
+          <span class="badge badge-yellow" style="font-size:0.68rem;flex-shrink:0">Menengah</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(168,85,247,0.1);color:#a855f7">PHP</div>
+          <div class="lti-info">
+            <div class="lti-name">PHP Backend</div>
+            <div class="lti-desc">Server-side scripting, OOP & session</div>
+          </div>
+          <span class="badge badge-yellow" style="font-size:0.68rem;flex-shrink:0">Menengah</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(255,107,53,0.1);color:#ff6b35">SQL</div>
+          <div class="lti-info">
+            <div class="lti-name">MySQL & Database</div>
+            <div class="lti-desc">Query, JOIN, relasi tabel & normalisasi</div>
+          </div>
+          <span class="badge badge-yellow" style="font-size:0.68rem;flex-shrink:0">Menengah</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(255,107,53,0.1);color:#ff6b35">GIT</div>
+          <div class="lti-info">
+            <div class="lti-name">Git & GitHub</div>
+            <div class="lti-desc">Version control, branching & pull request</div>
+          </div>
+          <span class="badge badge-cyan" style="font-size:0.68rem;flex-shrink:0">Pemula</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(0,212,255,0.1);color:#0077cc">RWD</div>
+          <div class="lti-info">
+            <div class="lti-name">Responsive Design</div>
+            <div class="lti-desc">Mobile-first, media queries & fluid layout</div>
+          </div>
+          <span class="badge badge-cyan" style="font-size:0.68rem;flex-shrink:0">Pemula</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(0,255,136,0.1);color:#00904d">API</div>
+          <div class="lti-info">
+            <div class="lti-name">REST API & Fetch</div>
+            <div class="lti-desc">HTTP methods, JSON & error handling</div>
+          </div>
+          <span class="badge badge-yellow" style="font-size:0.68rem;flex-shrink:0">Menengah</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(0,255,136,0.1);color:#00904d">DEV</div>
+          <div class="lti-info">
+            <div class="lti-name">Deployment & Hosting</div>
+            <div class="lti-desc">Vercel, Netlify, DNS & CI/CD pipeline</div>
+          </div>
+          <span class="badge badge-yellow" style="font-size:0.68rem;flex-shrink:0">Menengah</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(255,214,10,0.1);color:#d4900a">PERF</div>
+          <div class="lti-info">
+            <div class="lti-name">Web Performance</div>
+            <div class="lti-desc">Core Web Vitals, lazy loading & caching</div>
+          </div>
+          <span class="badge badge-purple" style="font-size:0.68rem;flex-shrink:0">Lanjutan</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(0,255,136,0.1);color:#00904d">CLI</div>
+          <div class="lti-info">
+            <div class="lti-name">Command Line</div>
+            <div class="lti-desc">Terminal, npm & shell scripting</div>
+          </div>
+          <span class="badge badge-cyan" style="font-size:0.68rem;flex-shrink:0">Pemula</span>
+        </div>
+        <div class="learn-track-item">
+          <div class="lti-icon" style="background:rgba(244,114,182,0.1);color:#f472b6">SEC</div>
+          <div class="lti-info">
+            <div class="lti-name">Web Security</div>
+            <div class="lti-desc">XSS, CSRF, SQL Injection & HTTPS</div>
+          </div>
+          <span class="badge badge-purple" style="font-size:0.68rem;flex-shrink:0">Lanjutan</span>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:36px" class="reveal">
+        <a href="pages/modules.html" class="btn btn-primary btn-lg">📚 Lihat Semua Modul →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ───────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Cara Kerja</div>
+        <h2 class="section-title">Mulai dalam 4 Langkah</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="card step-card reveal reveal-delay-1">
+          <div class="step-number">01</div>
+          <h3 class="step-title">Pilih Track</h3>
+          <p class="step-desc">Pilih modul yang ingin kamu pelajari: HTML, CSS, atau JavaScript.</p>
+        </div>
+        <div class="card step-card reveal reveal-delay-2">
+          <div class="step-number">02</div>
+          <h3 class="step-title">Baca Materi</h3>
+          <p class="step-desc">Pelajari konsep-konsep penting yang disajikan secara ringkas dan mudah dipahami.</p>
+        </div>
+        <div class="card step-card reveal reveal-delay-3">
+          <div class="step-number">03</div>
+          <h3 class="step-title">Ikuti Quiz</h3>
+          <p class="step-desc">Uji pemahaman kamu dengan soal interaktif bertimer untuk setiap materi.</p>
+        </div>
+        <div class="card step-card reveal reveal-delay-4">
+          <div class="step-number">04</div>
+          <h3 class="step-title">Pantau Progress</h3>
+          <p class="step-desc">Progress kamu tersimpan otomatis. Ulangi hingga skor sempurna!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Banner ─────────────────────────── -->
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2 class="cta-title">Siap Memulai Perjalananmu? 🚀</h2>
+        <p class="cta-desc">
+          Bergabunglah dan mulai kuasai web development hari ini.
+          Gratis, terstruktur, dan menyenangkan!
+        </p>
+        <div class="cta-actions">
+          <a href="pages/quiz.html" class="btn btn-primary btn-lg">⚡ Mulai Quiz Sekarang</a>
+          <a href="pages/about.html" class="btn btn-outline btn-lg">Pelajari Lebih Lanjut</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">© 2026 CodeStack Academy · Built with HTML, CSS & Vanilla JS</span>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="pages/modules.html">Modul</a>
+          <a href="pages/quiz.html">Quiz</a>
+          <a href="pages/about.html">Tentang</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

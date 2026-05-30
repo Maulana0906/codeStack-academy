@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('csa_theme');
+        document.documentElement.setAttribute('data-theme', t ? JSON.parse(t) : 'light');
+      } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Profil & Pencapaian — CodeStack Academy. Pantau progress belajar dan badge yang sudah kamu raih." />
+  <title>Profil — CodeStack Academy</title>
+    <link rel="icon" type="image/x-icon" href="../pages,assets/img/logo.png"/>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/profile.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────── -->
+ <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="brand-icon">⟨/⟩</div>
+        <span class="brand-text">CodeStack<span class="brand-dot"> . </span>Academy</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li><a href="modules.html">📚 Modul</a></li>
+        <li><a href="quiz.html">⚡ Quiz</a></li>
+        <li><a href="about.html">💡 Tentang</a></li>
+        <li class="nav-profile-link"><a href="profile.html">👤 Profil</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a href="profile.html" class="btn btn-primary nav-profile-btn active" title="Profil & Pencapaian">👤 Profil</a>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ── Profile Hero ───────────────────────── -->
+  <section class="profile-hero">
+    <div class="profile-hero-bg">
+      <div class="profile-hero-glow"></div>
+      <div class="profile-hero-glow-2"></div>
+    </div>
+    <div class="container">
+      <div class="profile-card-main">
+
+        <!-- Avatar & Identity -->
+        <div class="profile-identity">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profile-avatar">👨‍💻</div>
+            <button class="avatar-change-btn" id="avatar-btn" title="Ganti avatar">✏️</button>
+          </div>
+
+          <div class="profile-info">
+            <div class="profile-name-row">
+              <h1 class="profile-name" id="profile-name">Developer</h1>
+              <button class="edit-name-btn" id="edit-name-btn" title="Edit nama">✏️ Edit</button>
+            </div>
+            <div class="profile-role">
+              <span class="glow-dot"></span>
+              <span id="profile-role-text">Web Developer in Progress</span>
+            </div>
+            <div class="profile-since">
+              <span class="mono" id="profile-since">Bergabung: —</span>
+            </div>
+          </div>
+
+          <!-- Edit Name Form -->
+          <div class="edit-name-form" id="edit-name-form" style="display:none">
+            <input
+              type="text"
+              class="edit-name-input"
+              id="edit-name-input"
+              placeholder="Masukkan nama kamu..."
+              maxlength="30"
+              autocomplete="off"
+            />
+            <div class="edit-name-actions">
+              <button class="btn btn-primary" id="save-name-btn">💾 Simpan</button>
+              <button class="btn btn-ghost" id="cancel-name-btn">Batal</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="profile-quick-stats">
+          <div class="pqs-item">
+            <div class="pqs-val" id="pqs-quiz">0</div>
+            <div class="pqs-label">Quiz Selesai</div>
+          </div>
+          <div class="pqs-divider"></div>
+          <div class="pqs-item">
+            <div class="pqs-val accent-green" id="pqs-best">0%</div>
+            <div class="pqs-label">Skor Terbaik</div>
+          </div>
+          <div class="pqs-divider"></div>
+          <div class="pqs-item">
+            <div class="pqs-val accent-cyan" id="pqs-modules">0/12</div>
+            <div class="pqs-label">Modul Dibaca</div>
+          </div>
+          <div class="pqs-divider"></div>
+          <div class="pqs-item">
+            <div class="pqs-val accent-purple" id="pqs-badges">0/12</div>
+            <div class="pqs-label">Badge Diraih</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Statistics Section ─────────────────── -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div class="section-label">Statistik</div>
+        <h2 class="section-title">Progress Belajarmu</h2>
+      </div>
+
+      <div class="stats-detail-grid">
+
+        <!-- Quiz Stats Card -->
+        <div class="card stats-detail-card reveal">
+          <div class="sdc-header">
+            <div class="sdc-icon" style="background:rgba(255,214,10,0.1);color:var(--accent-yellow)">⚡</div>
+            <div>
+              <div class="sdc-title">Riwayat Quiz</div>
+              <div class="sdc-sub">Performa per track</div>
+            </div>
+          </div>
+          <div class="sdc-body" id="quiz-stats-body">
+            <div class="empty-state">Belum ada quiz yang diselesaikan</div>
+          </div>
+        </div>
+
+        <!-- Module Stats Card -->
+        <div class="card stats-detail-card reveal reveal-delay-1">
+          <div class="sdc-header">
+            <div class="sdc-icon" style="background:rgba(0,212,255,0.1);color:var(--accent-cyan)">📚</div>
+            <div>
+              <div class="sdc-title">Progress Modul</div>
+              <div class="sdc-sub">Materi yang sudah dibaca</div>
+            </div>
+          </div>
+          <div class="sdc-body" id="module-stats-body">
+            <div class="empty-state">Belum ada modul yang dibaca</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Badges Section ─────────────────────── -->
+  <section class="section" style="padding-top: 0">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <div class="section-label">Pencapaian</div>
+        <h2 class="section-title">Badge & Penghargaan</h2>
+        <p class="section-desc">
+          Selesaikan tantangan untuk membuka badge eksklusif.
+          Hover badge untuk melihat cara mendapatkannya.
+        </p>
+      </div>
+
+      <!-- Badge Filter -->
+      <div class="badge-filter reveal">
+        <button class="badge-filter-btn active" data-filter="all">Semua <span id="bf-all">12</span></button>
+        <button class="badge-filter-btn" data-filter="unlocked">✅ Terbuka <span id="bf-unlocked">0</span></button>
+        <button class="badge-filter-btn" data-filter="locked">🔒 Terkunci <span id="bf-locked">12</span></button>
+      </div>
+
+      <!-- Badges Grid -->
+      <div class="badges-grid reveal" id="badges-grid">
+        <!-- Injected by JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Danger Zone ────────────────────────── -->
+  <section class="section" style="padding-top: 0; padding-bottom: 80px">
+    <div class="container">
+      <div class="danger-zone reveal">
+        <div class="danger-zone-info">
+          <div class="danger-zone-title">⚠️ Reset Data</div>
+          <p class="danger-zone-desc">Menghapus semua progress quiz, modul, dan riwayat. Tindakan ini tidak bisa dibatalkan.</p>
+        </div>
+        <button class="btn btn-danger" id="btn-reset-all">🗑️ Hapus Semua Data</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Toast Notification ─────────────────── -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ── Avatar Picker Modal ────────────────── -->
+  <div class="avatar-modal-overlay" id="avatar-modal" role="dialog" aria-modal="true" aria-label="Pilih Avatar">
+    <div class="avatar-modal">
+      <div class="avatar-modal-header">
+        <h3>Pilih Avatar</h3>
+        <button class="modal-close" id="avatar-modal-close">✕</button>
+      </div>
+      <div class="avatar-grid" id="avatar-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">© 2026 CodeStack Academy · Built with HTML, CSS & Vanilla JS</span>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="modules.html">Modul</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">Tentang</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

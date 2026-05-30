@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <script>
+    (function() {
+      try {
+        var t = localStorage.getItem('csa_theme');
+        document.documentElement.setAttribute('data-theme', t ? JSON.parse(t) : 'light');
+      } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    })();
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quiz Interaktif CodeStack Academy — Uji kemampuan HTML, CSS, dan JavaScript kamu." />
+  <title>Quiz Interaktif — CodeStack Academy</title>
+  <link rel="icon" type="image/x-icon" href="../pages,assets/img/logo.png"/>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/quiz.css" />
+</head>
+<body>
+
+  <!-- ── Navbar ─────────────────────────────── -->
+ <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand">
+        <div class="brand-icon">⟨/⟩</div>
+        <span class="brand-text">CodeStack<span class="brand-dot"> . </span>Academy</span>
+      </a>
+
+      <ul class="navbar-nav">
+        <li><a href="../index.html">🏠 Home</a></li>
+        <li><a href="modules.html">📚 Modul</a></li>
+        <li><a href="quiz.html" class="active">⚡ Quiz</a></li>
+        <li><a href="about.html">💡 Tentang</a></li>
+        <li class="nav-profile-link"><a href="profile.html">👤 Profil</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <a href="profile.html" class="btn btn-ghost nav-profile-btn" title="Profil & Pencapaian">👤</a>
+        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ── Quiz Hero ──────────────────────────── -->
+  <section class="quiz-hero">
+    <div class="quiz-hero-glow"></div>
+    <div class="container">
+      <div class="page-eyebrow" style="color: var(--accent-green)">⚡ Quiz Interaktif</div>
+      <h1 class="page-title">
+        Uji Kemampuanmu<br>
+        <span style="color: var(--accent-green)">Seberapa Jauh?</span>
+      </h1>
+      <p class="page-desc" style="max-width: 500px; margin: 0 auto">
+        Pilih track quiz di bawah, jawab soal dengan timer 20 detik per soal,
+        dan lihat seberapa dalam pemahamanmu!
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Quiz Progress Summary ──────────────── -->
+  <section class="quiz-progress-section">
+    <div class="container">
+      <div class="qps-header">
+        <div class="qps-label">
+          <span class="glow-dot"></span>
+          Progress Quiz Kamu
+        </div>
+        <button class="btn btn-ghost qps-reset" id="qps-reset" title="Reset semua progress">
+          🔄 Reset
+        </button>
+      </div>
+      <div class="qps-tracks" id="qps-tracks">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Track Selector ─────────────────────── -->
+  <section class="track-selector" id="track-selector-section">
+    <div class="container">
+      <div class="track-grid" id="track-grid">
+        <!-- Cards injected by JS -->
+      </div>
+      <div class="start-section">
+        <div class="start-info">
+          <strong id="selected-track-info">Pilih track di atas untuk memulai</strong>
+        </div>
+        <button id="btn-start-quiz" class="btn btn-ghost" disabled aria-label="Mulai quiz">
+          Mulai Quiz ⚡
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Quiz Modal ──────────────────────────── -->
+  <div class="quiz-modal-overlay" id="quiz-modal-overlay" role="dialog" aria-modal="true" aria-label="Quiz">
+    <div class="quiz-modal">
+
+      <!-- Modal Header -->
+      <div class="quiz-modal-header">
+        <div class="quiz-modal-header-left">
+          <div class="quiz-track-badge-modal" id="quiz-track-badge-label">HTML</div>
+          <div>
+            <div class="quiz-modal-title" id="quiz-modal-title">HTML Fundamentals</div>
+            <div class="quiz-modal-sub">
+              Soal <span id="q-current">1</span> dari <span id="q-total">16</span>
+            </div>
+          </div>
+        </div>
+        <div class="quiz-modal-header-right">
+          <div class="quiz-timer" role="timer" aria-live="polite">
+            <span class="timer-label">⏱</span>
+            <span class="timer-display" id="timer-display">20s</span>
+          </div>
+          <button class="quiz-modal-close" id="quiz-modal-close" aria-label="Tutup quiz">✕</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="quiz-modal-progress">
+        <div class="progress-wrap">
+          <div class="progress-bar" id="quiz-progress-bar" style="width:0%"></div>
+        </div>
+        <span id="progress-label" class="quiz-progress-label">0%</span>
+      </div>
+
+      <!-- Modal Body — Question -->
+      <div class="quiz-modal-body" id="quiz-modal-question">
+        <div class="question-box-header">
+          <span class="q-num-badge" id="q-num-badge">Q1</span>
+          <span class="badge badge-cyan" id="q-difficulty">⭐ Mudah</span>
+        </div>
+        <p class="question-text" id="question-text">Memuat soal...</p>
+        <div class="options-grid" id="options-grid" role="list"></div>
+        <div class="answer-feedback" id="answer-feedback" role="alert" style="display:none">
+          <span class="feedback-icon" id="feedback-icon">✅</span>
+          <div>
+            <div class="feedback-title" id="feedback-title">Benar!</div>
+            <p class="feedback-text" id="feedback-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body — Score -->
+      <div class="quiz-modal-body" id="quiz-modal-score" style="display:none">
+        <div class="score-header">
+          <span class="score-emoji" id="score-emoji">🏆</span>
+          <h2 class="score-title">Quiz Selesai!</h2>
+          <p class="score-subtitle" id="score-subtitle">Luar biasa!</p>
+          <div class="score-circle-wrap">
+            <div class="score-circle" id="score-circle" style="--pct:0%">
+              <span class="score-pct" id="score-pct">0%</span>
+            </div>
+          </div>
+        </div>
+        <div class="score-breakdown">
+          <div class="score-stat">
+            <div class="score-stat-val correct" id="score-correct">0</div>
+            <div class="score-stat-label">Benar</div>
+          </div>
+          <div class="score-stat">
+            <div class="score-stat-val wrong" id="score-wrong">0</div>
+            <div class="score-stat-label">Salah / Timeout</div>
+          </div>
+          <div class="score-stat">
+            <div class="score-stat-val time" id="score-time">0s</div>
+            <div class="score-stat-label">Total Waktu</div>
+          </div>
+        </div>
+        <div class="score-footer">
+          <span class="score-message" id="score-message"></span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px">
+            <button id="btn-retry" class="btn btn-ghost">🔄 Ulangi</button>
+            <button id="btn-restart" class="btn btn-primary">← Pilih Track Lain</button>
+          </div>
+        </div>
+
+        <!-- Breakdown per soal (hanya tampil jika ada yang salah) -->
+        <div class="score-review" id="score-review" style="display:none">
+          <div class="score-review-header">
+            <span class="score-review-title">📋 Review Jawaban Salah</span>
+            <span class="score-review-sub" id="score-review-sub"></span>
+          </div>
+          <div class="score-review-list" id="score-review-list"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer (soal aktif) -->
+      <div class="quiz-modal-footer" id="quiz-modal-footer">
+        <div class="quiz-score-live">
+          ✅ <span id="live-correct">0</span> benar &nbsp;❌ <span id="live-wrong">0</span> salah
+        </div>
+        <button id="btn-next" class="btn btn-primary" style="display:none">Lanjut →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <footer style="margin-top: 80px">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-copy">© 2026 CodeStack Academy · Built with HTML, CSS & Vanilla JS</span>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="quiz.html">Quiz</a>
+          <a href="about.html">Tentang</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/quiz.js"></script>
+</body>
+</html>
