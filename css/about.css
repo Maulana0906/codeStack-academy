@@ -384,6 +384,17 @@
   color: var(--accent-cyan);
   transform: translateX(4px);
 }
+.cta-banner {
+  text-align: center;
+  padding: 60px 20px;
+}
+.cta-actions{
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
 
 /* ── Responsive ── */
 @media (max-width: 960px) {

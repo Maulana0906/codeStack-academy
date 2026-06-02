@@ -2238,10 +2238,10 @@ const QuizEngine = {
     if (tot) tot.textContent = QuizState.questions.length;
 
     // Progress bar
-    const pct = (QuizState.current / QuizState.questions.length) * 100;
-    const bar = $('quiz-progress-bar'), lbl = $('progress-label');
-    if (bar) bar.style.width = pct + '%';
-    if (lbl) lbl.textContent = Math.round(pct) + '%';
+    // const pct = ((QuizState.current+1) / QuizState.questions.length) * 100;
+    // const bar = $('quiz-progress-bar'), lbl = $('progress-label');
+    // if (bar) bar.style.width = pct + '%';
+    // if (lbl) lbl.textContent = Math.round(pct) + '%';
 
     // Question meta
     const qText = $('question-text'), qNum = $('q-num-badge'), qDiff = $('q-difficulty');
@@ -2353,6 +2353,7 @@ const QuizEngine = {
     if (next) next.style.display = 'inline-flex';
 
     this.updateLiveScore();
+    this.updateProgressBar();
   },
 
   timeUp() {
@@ -2385,6 +2386,7 @@ const QuizEngine = {
     const next = $('btn-next');
     if (next) next.style.display = 'inline-flex';
     this.updateLiveScore();
+    this.updateProgressBar()
   },
 
   next() {
@@ -2392,6 +2394,15 @@ const QuizEngine = {
     QuizState.current++;
     if (QuizState.current >= QuizState.questions.length) this.showScore();
     else this.loadQuestion();
+  },
+
+  updateProgressBar() {
+    const answered = QuizState.current + 1;
+    const total    = QuizState.questions.length;
+    const pct      = Math.round((answered / total) * 100);
+    const bar      = $('quiz-progress-bar'), lbl = $('progress-label');
+    if (bar) bar.style.width = pct + '%';
+    if (lbl) lbl.textContent = pct + '%';
   },
 
   showScore() {
